@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julens hemmelige escape room – ekspertoppdrag</title>
+<style>
+:root{--red:#a52e3b;--green:#155b43;--gold:#f0c45b;--ink:#25352e;--cream:#fff8e9}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#e6f1e8,#fff8e9);font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink)}
+main{width:min(920px,94%);margin:auto;padding:24px 0 46px}
+header{text-align:center;padding:8px 10px 18px}
+.kicker{display:inline-block;background:#deeee2;color:var(--green);padding:7px 14px;border-radius:30px;font-weight:bold}
+h1{font-size:clamp(2rem,6vw,3.2rem);color:var(--red);margin:12px 0 8px}
+header p{max-width:700px;margin:auto;line-height:1.5;font-size:1.08rem}
+.panel{background:white;border:2px solid #e7e0d0;border-radius:22px;padding:clamp(18px,4vw,30px);margin:16px 0;box-shadow:0 9px 24px #24452a12}
+h2{color:var(--green);margin:0 0 12px}
+.intro{background:var(--cream);border:1px solid #efdfb9;border-radius:17px;padding:20px;text-align:center;line-height:1.5}
+.big{font-size:3rem}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}
+.rule{background:#f7fbf7;border:1px solid #dce8dc;border-radius:13px;padding:12px 7px;text-align:center}
+.rule b{display:block;color:var(--green);margin-top:5px}
+.rule span{font-size:1.7rem}
+.progress{height:9px;background:#e9eee8;border-radius:20px;overflow:hidden;margin:13px 0 20px}
+.bar{height:100%;width:0;background:var(--green);transition:width .25s}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;color:#587064;font-weight:bold}
+.tag{background:#edf3ed;border-radius:30px;padding:6px 11px}
+.puzzle{background:var(--cream);border:1px solid #efdfb9;border-radius:16px;padding:20px}
+.puzzle .icon{text-align:center;font-size:2.6rem}
+.puzzle h3{text-align:center;color:var(--green);margin:6px 0 12px;font-size:1.35rem}
+.question{font-size:1.13rem;line-height:1.55;font-weight:700}
+.data{background:white;border:1px dashed #cdbb88;border-radius:12px;padding:13px;margin:13px 0;text-align:center;font-size:1.22rem;font-weight:900;letter-spacing:.08em;line-height:1.7}
+.note{font-size:.94rem;color:#647468;line-height:1.45;font-weight:normal;letter-spacing:normal}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:15px}
+input{width:150px;max-width:45%;border:2px solid #cbd9ce;border-radius:12px;padding:12px;font:inherit;font-size:1.2rem;text-align:center}
+input:focus,button:focus{outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit}
+.action{border:0;border-radius:99px;padding:12px 20px;font-weight:800;cursor:pointer}
+.primary{background:var(--gold);color:#49370e}
+.soft{background:#e8f0e9;color:var(--green)}
+.hintbtn{background:transparent;border:1px solid #b7c9b9;color:var(--green);border-radius:99px;padding:9px 15px;cursor:pointer;font-weight:bold}
+.hint{margin-top:12px;padding:12px;background:#edf5ed;border-radius:12px;line-height:1.45}
+.feedback{min-height:38px;text-align:center;font-weight:bold;line-height:1.4;margin:13px 0 0}
+.lockpanel{background:#194f3b;color:white;border-radius:20px;padding:18px;max-width:430px;margin:18px auto 0;box-shadow:inset 0 0 0 4px #28664e}
+.lockpanel h3{text-align:center;margin:5px 0 12px}
+.lockrow{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.digit{width:46px;height:52px;background:#fff8e9;color:#174a37;border:2px solid #d5cba9;border-radius:9px;display:grid;place-items:center;font-size:1.65rem;font-weight:900}
+.lockpanel .row{margin-top:10px}
+.lockpanel input{width:125px;background:#fff8e9;border-color:#d5cba9}
+.lockmsg{text-align:center;min-height:30px;margin-top:10px;font-weight:bold}
+.hidden{display:none!important}
+.final{text-align:center;background:#fff8e9;border:2px dashed var(--gold);border-radius:18px;padding:22px;line-height:1.55}
+.final .big{font-size:3.5rem}
+footer{text-align:center;color:#587164;margin-top:20px;font-size:.9rem}
+@media(max-width:600px){.rules{grid-template-columns:repeat(2,1fr)}.question{font-size:1.05rem}.digit{width:41px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">🎄 ET JULEMYSTERIUM FOR TO 🎄</div>
+<h1>Julens hemmelige oppdrag</h1>
+<p>Julenissens verksted er sperret av! Fire kodelåser beskytter den hemmelige julepakken. Klarer dere å løse mysteriene, finne kodetallene og åpne den siste låsen?</p>
+</header>
+
+<section class="panel" id="intro">
+<div class="intro">
+<div class="big">🧝‍♂️🔐🎁</div>
+<h2>Er dere klare for juleoppdraget?</h2>
+<p>Her må dere bruke både kloke hoder, gode øyne og samarbeid. Les nøye, snakk sammen og skriv inn svaret. Når dere løser et oppdrag, åpnes en liten lås og dere får ett siffer til sluttkoden.</p>
+</div>
+<div class="rules">
+<div class="rule"><span>🔎</span><b>Les nøye</b></div>
+<div class="rule"><span>🧠</span><b>Tenk sammen</b></div>
+<div class="rule"><span>✏️</span><b>Prøv svaret</b></div>
+<div class="rule"><span>🔐</span><b>Samle sifre</b></div>
+</div>
+<div class="row"><button class="action primary" id="start">Start nivå 2 →</button></div>
+</section>
+
+<section class="panel hidden" id="game">
+<div class="head"><span id="taskname">Oppdrag 1</span><span class="tag" id="counter">1 av 4</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="puzzle">
+<div class="icon" id="icon">🔤</div>
+<h3 id="title">Den hemmelige meldingen</h3>
+<div class="question" id="question"></div>
+<div class="data" id="data"></div>
+<div class="row">
+<input id="answer" autocomplete="off" inputmode="numeric" placeholder="Skriv svaret" aria-label="Svar">
+<button class="action primary" id="submit">Sjekk svaret</button>
+</div>
+<div class="row"><button class="hintbtn" id="hintBtn">Trenger dere et hint?</button></div>
+<div class="hint hidden" id="hint"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+</div>
+<div class="lockpanel hidden" id="miniLock">
+<div style="text-align:center;font-size:2rem" id="miniIcon">🔒</div>
+<h3>Oppdragslåsen åpnet!</h3>
+<p style="text-align:center;margin:0">Dere har funnet et siffer til sluttkoden:</p>
+<div class="lockrow"><div class="digit" id="earned">?</div></div>
+<div class="lockmsg" id="miniMessage"></div>
+<div class="row"><button class="action primary" id="next">Neste oppdrag →</button></div>
+</div>
+</section>
+
+<section class="panel hidden" id="final">
+<h2 style="text-align:center">🔐 Den store sluttlåsen</h2>
+<p style="text-align:center">Dere har samlet fire sifre. Sett dem inn i samme rekkefølge som dere løste oppdragene.</p>
+<div class="lockpanel">
+<div style="text-align:center;font-size:2.5rem" id="finalIcon">🔒</div>
+<h3>JULENISSENS HOVEDLÅS</h3>
+<div class="lockrow"><div class="digit" id="d0">_</div><div class="digit" id="d1">_</div><div class="digit" id="d2">_</div><div class="digit" id="d3">_</div></div>
+<div class="row">
+<button class="action soft" id="remove">Slett siste</button>
+<button class="action soft" id="clear">Tøm koden</button>
+</div>
+<div class="row"><button class="action primary" id="check">Lås opp 🔓</button></div>
+<div class="lockmsg" id="finalMsg" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="panel hidden" id="won">
+<div class="final">
+<div class="big">🎉🎅🎁</div>
+<h2>VERKSTEDET ER ÅPNET!</h2>
+<p>Dere har knekt alle kodene og reddet julepakken! Julenissen er imponert over hvor godt dere samarbeidet.</p>
+
+<div class="row"><button class="action primary" id="restart">Spill igjen ↻</button></div>
+</div>
+</section>
+<footer>Ekspertdetektiver samarbeider – de gir ikke opp ved første forsøk! ❤️</footer>
+</main>
+<script>
+const puzzles=[
+ {name:"Oppdrag 1 – Alvealfabetet",icon:"🔤",title:"Den hemmelige meldingen",
+  q:"Alvene bruker tall i stedet for bokstaver. A=1, B=2, C=3 og så videre. Hvilket ord står det i meldingen? Når dere har funnet ordet, tell hvor mange bokstaver ordet har. Det er sifferet dere skal skrive inn.",
+  data:'10 – 21 – 12 <div class="note">Husk: A=1, B=2, C=3 ...</div>',
+  hint:"Finn bokstaven som har plass nummer 10, deretter 21 og til slutt 12. Hvilket juleord får dere?",
+  answer:["JUL","3"],digit:"3",explain:"10=J, 21=U og 12=L. Det står JUL. JUL har 3 bokstaver, så sifferet til kodelåsen er 3."},
+ {name:"Oppdrag 2 – Nissens tallrekke",icon:"🧠",title:"Hva er neste tall?",
+  q:"Nissen har skrevet en tallrekke på verkstedveggen. Finn mønsteret og skriv HELE det neste tallet i svarboksen. Når dere har svart riktig, får dere kodetallet automatisk.",
+  data:'2 – 4 – 7 – 11 – 16 – ?',
+  hint:"Se på hvor mye tallene øker fra ett tall til det neste. Øker de like mye hver gang?",
+  answer:"22",digit:"2",explain:"Tallene øker med 2, så 3, så 4, så 5. Neste gang øker vi med 6: 16+6=22. Hele svaret er 22. Kodelåsen gir dere automatisk sifferet 2."},
+ {name:"Oppdrag 3 – Gavemysteriet",icon:"🎁",title:"Hvem fikk hvilken gave?",
+  q:"Tre alver – Ada, Bo og Cilla – fikk hver sin gave: en bok, en ball og et puslespill. Les ledetrådene og finn ut hvem som fikk ballen. Skriv navnet på alven i svarboksen.",
+  data:'<span class="note">• Ada fikk ikke boka.<br>• Bo fikk puslespillet.<br>• Cilla fikk ikke ballen.</span>',
+  hint:"Bo har puslespillet. Cilla har ikke ballen, og Bo har heller ikke ballen. Hvem er det da som må ha ballen?",
+  answer:"ADA",digit:"4",explain:"Bo har puslespillet. Cilla kan ikke ha ballen, så Ada må ha ballen. Riktig svar er ADA. Kodelåsen gir dere automatisk sifferet 4."},
+ {name:"Oppdrag 4 – Julekalenderens gåte",icon:"🕯️",title:"Les nøye – og regn i hodet!",
+  q:"I nissens kalender er det 9 luker igjen å åpne. Alvene åpner 3 luker på mandag og dobbelt så mange på tirsdag. Hvor mange luker er igjen etter tirsdag?",
+  data:'9 luker igjen<br><span class="note">Mandag: 3 luker<br>Tirsdag: dobbelt så mange som mandag</span>',
+  hint:"Dobbelt så mange som 3 er 6. Hvor mange luker har de åpnet til sammen? Trekk dette fra 9.",
+  answer:"0",digit:"0",explain:"På tirsdag åpner de 6 luker. 3+6=9. Da er 0 luker igjen."}
+];
+let idx=0,code=[],unlocked=false,typed="";
+const $=id=>document.getElementById(id);
+function showPuzzle(){
+ unlocked=false;const p=puzzles[idx];
+ $("taskname").textContent=p.name;$("counter").textContent=(idx+1)+" av 4";
+ $("bar").style.width=(idx/4*100)+"%";
+ $("icon").textContent=p.icon;$("title").textContent=p.title;
+ $("question").textContent=p.q;$("data").innerHTML=p.data;
+ $("answer").value="";$("answer").disabled=false;$("submit").disabled=false;
+ $("feedback").textContent="";$("hint").classList.add("hidden");$("hint").textContent=p.hint;
+ $("hintBtn").classList.remove("hidden");$("miniLock").classList.add("hidden");
+}
+function checkAnswer(){
+ if(unlocked)return;
+ const val=$("answer").value.trim();
+ if(!val){$("feedback").textContent="Skriv inn et svar først.";return;}
+ const accepted = Array.isArray(puzzles[idx].answer)
+  ? puzzles[idx].answer.some(a => a.toUpperCase() === val.toUpperCase())
+  : (typeof puzzles[idx].answer === "string" && /^[A-Za-zÆØÅæøå]+$/.test(puzzles[idx].answer)
+      ? val.toUpperCase() === puzzles[idx].answer.toUpperCase()
+      : val === puzzles[idx].answer);
+ if(accepted){
+  unlocked=true;code.push(puzzles[idx].digit);
+  $("feedback").textContent="Riktig! Dere klarte oppdraget. 🎉";
+  $("answer").disabled=true;$("submit").disabled=true;
+  $("miniLock").classList.remove("hidden");$("miniIcon").textContent="🔓";
+  $("earned").textContent=puzzles[idx].digit;
+  $("miniMessage").textContent=puzzles[idx].explain;
+  $("next").textContent=idx===3?"Gå til hovedlåsen →":"Neste oppdrag →";
+ }else{
+  $("feedback").textContent="Ikke helt ennå. Les oppgaven én gang til, og prøv igjen. Dere klarer det!";
+ }
+}
+$("start").onclick=()=>{$("intro").classList.add("hidden");$("game").classList.remove("hidden");showPuzzle();};
+$("submit").onclick=checkAnswer;
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer();});
+$("hintBtn").onclick=()=>{$("hint").classList.toggle("hidden");};
+$("next").onclick=()=>{
+ idx++;
+ if(idx===4){$("game").classList.add("hidden");$("final").classList.remove("hidden");}
+ else showPuzzle();
+};
+function renderCode(){for(let i=0;i<4;i++)$("d"+i).textContent=typed[i]||"_";}
+function addDigit(n){if(typed.length<4){typed+=n;renderCode();$("finalMsg").textContent="";}}
+document.addEventListener("keydown",e=>{
+ if($("final").classList.contains("hidden"))return;
+ if(/^[0-9]$/.test(e.key))addDigit(e.key);
+ if(e.key==="Backspace"){typed=typed.slice(0,-1);renderCode();}
+ if(e.key==="Enter")checkFinal();
+});
+function playCelebration(){
+ try {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx) return;
+  const ctx = new AudioCtx();
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  notes.forEach((frequency, i) => {
+   const oscillator = ctx.createOscillator();
+   const gain = ctx.createGain();
+   const start = ctx.currentTime + i * 0.16;
+   oscillator.type = "sine";
+   oscillator.frequency.setValueAtTime(frequency, start);
+   gain.gain.setValueAtTime(0.0001, start);
+   gain.gain.exponentialRampToValueAtTime(0.18, start + 0.025);
+   gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+   oscillator.connect(gain);
+   gain.connect(ctx.destination);
+   oscillator.start(start);
+   oscillator.stop(start + 0.44);
+  });
+  const sparkle = ctx.createOscillator();
+  const sparkleGain = ctx.createGain();
+  sparkle.type = "triangle";
+  sparkle.frequency.setValueAtTime(1318.5, ctx.currentTime + 0.68);
+  sparkleGain.gain.setValueAtTime(0.0001, ctx.currentTime + 0.68);
+  sparkleGain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.72);
+  sparkleGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.05);
+  sparkle.connect(sparkleGain);
+  sparkleGain.connect(ctx.destination);
+  sparkle.start(ctx.currentTime + 0.68);
+  sparkle.stop(ctx.currentTime + 1.08);
+  setTimeout(() => ctx.close(), 1600);
+ } catch (error) {
+  // Spillet fungerer også dersom nettleseren ikke støtter lyd.
+ }
+}
+function checkFinal(){
+ if(typed.length!==4){$("finalMsg").textContent="Skriv inn alle fire sifrene først.";return;}
+ if(typed===code.join("")){
+  $("final").classList.add("hidden");
+  $("won").classList.remove("hidden");
+  $("finalIcon").textContent="🔓";
+  playCelebration();
+ }
+ else $("finalMsg").textContent="Koden passer ikke. Sjekk rekkefølgen på sifrene og prøv igjen.";
+}
+$("check").onclick=checkFinal;
+$("clear").onclick=()=>{typed="";renderCode();$("finalMsg").textContent="";};
+$("remove").onclick=()=>{typed=typed.slice(0,-1);renderCode();};
+$("restart").onclick=()=>{
+ idx=0;code=[];typed="";unlocked=false;
+ $("won").classList.add("hidden");$("final").classList.add("hidden");$("game").classList.add("hidden");$("intro").classList.remove("hidden");
+ $("finalIcon").textContent="🔒";renderCode();
+};
+</script>
+</main>
+</body>
+</html>
